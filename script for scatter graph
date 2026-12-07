@@ -1,0 +1,145 @@
+import numpy as np 
+import matplotlib.pyplot as plt 
+ 
+ 
+# ========================================== 
+# 1. Data 
+# ========================================== 
+ 
+ 
+x_data = [ 
+1.5, 1.75, 2, 2.25, 2.5, 2.75, 
+3, 3.25, 3.5, 3.75, 4 
+] 
+ 
+ 
+y_data = [ 
+-3906.20691123, 
+-3907.94605002, 
+-3908.72755353, 
+-3909.08800095, 
+-3909.23323461, 
+-3909.26817665, 
+-3909.23986432, 
+-3909.13823063, 
+-3908.73873100, 
+-3907.57378225, 
+-3906.28308261 
+] 
+ 
+ 
+# ========================================== 
+# 2. Find minimum energy 
+# ========================================== 
+ 
+ 
+min_y = -3912.000 
+min_x = 0.104 
+ 
+ 
+print("Minimum energy:", min_y, "eV") 
+print("Corresponding distance:", min_x, "Å") 
+ 
+ 
+# ========================================== 
+# 3. Create figure 
+# ========================================== 
+ 
+ 
+fig, ax = plt.subplots(figsize=(8, 6)) 
+ 
+ 
+# Main line 
+ax.plot( 
+x_data, 
+y_data, 
+marker='o', 
+markersize=6, 
+linewidth=2, 
+color='brown', 
+label='Total energy' 
+) 
+ 
+ 
+# Highlight minimum point 
+ax.scatter( 
+min_x, 
+min_y, 
+s=120, 
+color='blue', 
+edgecolor='black', 
+zorder=5, 
+label='Minimum energy' 
+) 
+ 
+ 
+# ========================================== 
+# 4. Annotate minimum 
+# ========================================== 
+ 
+ 
+ax.annotate( 
+f'Minimum energy\n{min_y:.10f} eV', 
+xy=(min_x, min_y), 
+xytext=(min_x + 0.1, min_y + 0.84), 
+arrowprops=dict( 
+arrowstyle='->', 
+color='black', 
+linewidth=1.5 
+), 
+bbox=dict( 
+boxstyle='round,pad=0.4', 
+fc='white', 
+ec='black' 
+), 
+fontsize=10 
+) 
+# ========================================== 
+# 5. Axis labels 
+# ========================================== 
+ 
+ 
+ax.set_xlabel('Distance (Å)', fontsize=12, fontweight='bold') 
+ax.set_ylabel('Energy (eV)', fontsize=12, fontweight='bold') 
+ 
+ 
+ax.set_title( 
+'Distance vs Energy', 
+fontsize=14, 
+fontweight='bold' 
+) 
+ 
+ 
+# ========================================== 
+# 6. Formatting 
+# ========================================== 
+ 
+ 
+ax.ticklabel_format( 
+style='plain', 
+axis='y', 
+useOffset=False 
+) 
+ 
+ 
+ax.tick_params( 
+axis='both', 
+labelsize=10, 
+direction='in', 
+top=True, 
+right=True 
+) 
+ 
+ 
+ 
+for spine in ax.spines.values(): 
+spine.set_linewidth(1.2) 
+ 
+ 
+ax.grid(False) 
+ 
+ 
+plt.tight_layout() 
+ 
+ 
+plt.show()
